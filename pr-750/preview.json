@@ -1,7 +1,0 @@
-{
-  "number": 750,
-  "commit": "ab9c68fd29dfca6d8bba0a6dedc300faca85533d",
-  "title": "Give back a captioning block whose connection never opened (Cancel while Starting)",
-  "branch": "claude/usage-return-unused-block",
-  "updated": "2026-12-15 14:26 UTC"
-}
