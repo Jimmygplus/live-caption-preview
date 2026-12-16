@@ -8,41 +8,51 @@
 //               unless the server has a Claude key, in which case finalized lines
 //               are translated through /api/translate.
 
-import { qrDataUrl } from './qr.js?v=7e5f5d9c';
+import { qrDataUrl } from './qr.js?v=f180b6f4';
 import {
   AUDIO_SIGNAL_MIN_RMS,
   classifyAudioSignal,
   defaultAudioSourceLabel,
   isDefaultAudioSource,
   resolveAudioSourcePreference,
-} from './audio-source.js?v=7e5f5d9c';
+} from './audio-source.js?v=f180b6f4';
 import {
   AUDIO_CHECK_AMBIENT_MS,
   AUDIO_CHECK_SPEECH_MS,
   analyzeAudioCheck,
   formatDbfs,
-} from './audio-check.js?v=7e5f5d9c';
-import { linkedFontSizes } from './font-size.js?v=7e5f5d9c';
+} from './audio-check.js?v=f180b6f4';
+import { linkedFontSizes } from './font-size.js?v=f180b6f4';
 import {
   CAPTION_STATES,
   applyCaptionPatch,
   createFinalCaption,
   draftView,
-} from './caption-state.js?v=7e5f5d9c';
+} from './caption-state.js?v=f180b6f4';
 import {
   decryptAudiencePayload,
   detectTypedLanguage,
   encryptAudiencePayload,
   hashAudienceToken,
   randomAudienceSecret,
-} from './audience-crypto.js?v=7e5f5d9c';
-import { AUDIENCE_RELAY_URL } from './relay-config.js?v=7e5f5d9c';
-import { createJoinKeyPair, unwrapJoinSecret, wrapJoinSecret } from './join-crypto.js?v=7e5f5d9c';
-import { TRIAL_BROKER_URL } from './trial-config.js?v=7e5f5d9c';
-import { formatTrialCode, redeemTrialCode, startFreeTrial, validTrialCode } from './trial-code.js?v=7e5f5d9c';
+} from './audience-crypto.js?v=f180b6f4';
+import { AUDIENCE_RELAY_URL } from './relay-config.js?v=f180b6f4';
+import { createJoinKeyPair, unwrapJoinSecret, wrapJoinSecret } from './join-crypto.js?v=f180b6f4';
+import { TRIAL_BROKER_URL } from './trial-config.js?v=f180b6f4';
+import { formatTrialCode, redeemTrialCode, startFreeTrial, validTrialCode } from './trial-code.js?v=f180b6f4';
 
 const SONIOX_WS = 'wss://stt-rt.soniox.com/transcribe-websocket';
-const SONIOX_MODEL = 'stt-rt-v5';
+const SONIOX_MODEL = 'stt-rt-v6';
+// The key travels with the connection as the protocols list
+// ['soniox-api-key', key], never in the config message (Soniox refuses that
+// from 2027-01-15). A protocols entry must be an HTTP token, so the old
+// `temp:` keys and keys with other characters cannot be sent this way.
+const SONIOX_AUTH_PROTOCOL = 'soniox-api-key';
+function sonioxProtocols(apiKey) {
+  return /^[!#$%&\x27*+\-.^_\x60|~0-9A-Za-z]+$/.test(apiKey || '') && apiKey !== SONIOX_AUTH_PROTOCOL
+    ? [SONIOX_AUTH_PROTOCOL, apiKey]
+    : null;
+}
 
 const SENTENCE_END = /[.!?。！？…]["'”’)\]]?\s*$/;
 // Spoken Chinese often runs comma-to-comma for a long time before a full stop,
@@ -520,7 +530,7 @@ async function loadConfig() {
 
   if (isByok() && !keys.soniox) {
     const message = TRIAL_BROKER_URL
-      ? 'Try live captions free for 30 minutes. No Soniox account, API key or referral code needed.'
+      ? 'Try live captions free for 30 minutes. No Soniox account, API key or access code needed.'
       : 'Add your Soniox key to start. It is stored in this browser and sent directly to Soniox.';
     showNotice(message, TRIAL_BROKER_URL ? 'Start free trial' : 'Add API key', () =>
       TRIAL_BROKER_URL ? void beginFreeTrial() : openCaptionSetup());
@@ -1890,7 +1900,7 @@ function saveTermsFromForm() {
 // several industries can be stacked (e.g. 研发 + 金融).
 async function loadGlossaryPacks() {
   try {
-    const res = await fetch('./glossaries.json?v=7e5f5d9c');
+    const res = await fetch('./glossaries.json?v=f180b6f4');
     const data = await res.json();
     app.packs = data.packs || [];
   } catch {
@@ -2679,7 +2689,7 @@ async function startAudio() {
   io.ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
   if (io.ctx.state === 'suspended') await io.ctx.resume();
 
-  await io.ctx.audioWorklet.addModule('./pcm-worklet.js?v=7e5f5d9c');
+  await io.ctx.audioWorklet.addModule('./pcm-worklet.js?v=f180b6f4');
 
   const source = io.ctx.createMediaStreamSource(io.mediaStream);
   io.node = new AudioWorkletNode(io.ctx, 'pcm-processor', {
@@ -2885,7 +2895,7 @@ async function startAudioCheck() {
     const checkContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
     audioCheck.ctx = checkContext;
     if (checkContext.state === 'suspended') await checkContext.resume();
-    await checkContext.audioWorklet.addModule('./pcm-worklet.js?v=7e5f5d9c');
+    await checkContext.audioWorklet.addModule('./pcm-worklet.js?v=f180b6f4');
     if (!audioCheck.running || audioCheck.attempt !== attempt) {
       capturedStream.getTracks().forEach((captureTrack) => captureTrack.stop());
       void checkContext.close();
@@ -2928,13 +2938,12 @@ function openAudioCheckDialog() {
 
 // ---------------------------------------------------------------- Soniox engine
 
-function buildSonioxConfig(apiKey, sampleRate) {
+function buildSonioxConfig(sampleRate) {
   const source = el.sourceLang.value;
   const target = el.targetLang.value;
   const twoWay = el.mode.value === 'two_way';
 
   const config = {
-    api_key: apiKey,
     model: SONIOX_MODEL,
     audio_format: 'pcm_s16le',
     sample_rate: sampleRate,
@@ -2967,7 +2976,7 @@ function buildSonioxConfig(apiKey, sampleRate) {
 }
 
 async function fetchTemporaryKey(isCurrent = () => true) {
-  // Verified: Soniox accepts a long-lived key in the WebSocket config, so BYOK
+  // Verified: Soniox accepts a long-lived key with the WebSocket connection, so BYOK
   // needs no token-minting round trip and therefore no server.
   if (isByok()) {
     if (app.trial.code || app.trial.requested) {
@@ -2985,7 +2994,7 @@ async function fetchTemporaryKey(isCurrent = () => true) {
       syncTrialAccessLabels();
       setControlsDisabled(true);
       showNotice(app.trial.unlimited
-        ? 'Unrestricted referral access active. No session time limit or limit on starts. Stop and start again whenever you need.'
+        ? 'Unrestricted access code active. No session time limit or limit on starts. Stop and start again whenever you need.'
         : 'Starting your free trial: up to 30 minutes. Stopping, refreshing or disconnecting ends this connection.');
       return result.api_key;
     }
@@ -3005,15 +3014,25 @@ async function connectSoniox(sampleRate) {
   const apiKey = await fetchTemporaryKey(isCurrent);
   if (!isCurrent()) throw new DOMException('Caption start was cancelled.', 'AbortError');
 
+  // A key that cannot be sent is refused as Soniox would refuse it, and a
+  // reconnect never retries it.
+  const protocols = sonioxProtocols(apiKey);
+  let ws;
+  try {
+    if (!protocols) throw new SyntaxError('The key is not a valid protocols entry.');
+    ws = new WebSocket(SONIOX_WS, protocols);
+  } catch {
+    throw Object.assign(new Error(sonioxErrorMessage({ error_code: 401 }, app.trial.inSession)), { code: 'auth' });
+  }
+
   await new Promise((resolve, reject) => {
-    const ws = new WebSocket(SONIOX_WS);
     ws.binaryType = 'arraybuffer';
     io.ws = ws;
 
     const failFast = () => reject(new Error('Could not connect to Soniox.'));
 
     ws.onopen = () => {
-      ws.send(JSON.stringify(buildSonioxConfig(apiKey, sampleRate)));
+      ws.send(JSON.stringify(buildSonioxConfig(sampleRate)));
       app.reconnectAttempt = 0;
       setStatus('running', 'Listening · Soniox');
       setError('');
@@ -3181,6 +3200,14 @@ function handleSonioxClose(sampleRate) {
       await connectSoniox(sampleRate);
     } catch (err) {
       setError(err.message);
+      if (err.code === 'auth') {
+        void stop().then(() => {
+          setError(err.message);
+          setStatus('error', 'Soniox could not continue');
+          showNotice(err.message, 'Trial / API keys', () => openCaptionSetup());
+        });
+        return;
+      }
       handleSonioxClose(sampleRate);
     }
   }, delay);
@@ -3670,13 +3697,15 @@ async function runSelfTestInBrowser() {
 
   await timed('Soniox captions', () => {
     if (!keys.soniox) throw new Error('Add an API key first');
+    const protocols = sonioxProtocols(keys.soniox);
+    if (!protocols) throw new Error('This API key contains characters Soniox does not accept. Copy it again from the Soniox console.');
     return new Promise((resolve, reject) => {
-      const ws = new WebSocket(SONIOX_WS);
+      const ws = new WebSocket(SONIOX_WS, protocols);
       const fail = (m) => { try { ws.close(); } catch {} reject(new Error(m)); };
       const timer = setTimeout(() => fail('Connection timed out'), 10000);
       ws.onopen = () => {
         ws.send(JSON.stringify({
-          api_key: keys.soniox, model: SONIOX_MODEL, audio_format: 'pcm_s16le',
+          model: SONIOX_MODEL, audio_format: 'pcm_s16le',
           sample_rate: 16000, num_channels: 1, language_hints: ['en'],
         }));
         ws.send(new Int16Array(1600).buffer);
@@ -3895,7 +3924,9 @@ function sonioxErrorMessage(message, trial) {
   if (message.error_type === 'temp_api_key_session_expired') {
     return 'Your 30-minute trial has ended. Start another trial if your daily allowance permits, or use your own API key.';
   }
-  if ([401, 403].includes(Number(message.error_code))) {
+  const keyRefused = [401, 403].includes(Number(message.error_code))
+    || (Number(message.error_code) === 400 && /api.?key/i.test(message.error_message || ''));
+  if (keyRefused) {
     return trial
       ? 'Soniox could not authorize this trial. Please try a new trial; you do not need your own API key.'
       : 'Soniox did not accept this API key. Check it in API keys, or choose the free 30-minute trial.';
@@ -3910,7 +3941,7 @@ function syncTrialAccessLabels() {
   }
   el.trialStart.textContent = app.trial.unlimited ? 'Start with unrestricted code' : 'Start free 30-minute trial';
   const title = document.getElementById('trialTitle');
-  if (title) title.textContent = app.trial.unlimited ? 'Unrestricted referral access' : 'Try free for 30 minutes';
+  if (title) title.textContent = app.trial.unlimited ? 'Unrestricted access code' : 'Try free for 30 minutes';
   const limits = document.getElementById('trialLimits');
   if (limits) limits.hidden = app.trial.unlimited;
 }
@@ -3944,7 +3975,7 @@ function applyTrialCode(value, { silent = false } = {}) {
   app.trial.requested = false;
   app.config.engines.soniox = true;
   if (![...el.engine.options].some((option) => option.value === 'soniox')) {
-    el.engine.prepend(new Option('Soniox (referral access)', 'soniox'));
+    el.engine.prepend(new Option('Soniox (access code)', 'soniox'));
   }
   el.engine.value = 'soniox';
   onEngineChange();
@@ -3952,7 +3983,7 @@ function applyTrialCode(value, { silent = false } = {}) {
   el.trialStatus.textContent = 'Trial code ready. Press Start captions to connect to Soniox.';
   el.trialStatus.dataset.state = 'ready';
   if (!silent) {
-    showNotice('Referral code ready. Press Start captions to verify your access.');
+    showNotice('Access code ready. Press Start captions to verify your access.');
   }
   return true;
 }
@@ -4326,7 +4357,7 @@ fillLanguageSelects();
 await loadConfig();
 if (app.trial.code) {
   applyTrialCode(app.trial.code, { silent: true });
-  showNotice('Referral code loaded. Press Start captions to verify your access.');
+  showNotice('Access code loaded. Press Start captions to verify your access.');
 }
 await restoreAudienceHostSession();
 await refreshDevices();
