@@ -2,9 +2,9 @@ import {
   decryptAudiencePayload,
   encryptAudiencePayload,
   hashAudienceToken,
-} from './audience-crypto.js?v=936352b7';
-import { AUDIENCE_RELAY_URL } from './relay-config.js?v=936352b7';
-import { isNewerCaptionRevision } from './caption-state.js?v=936352b7';
+} from './audience-crypto.js?v=e36f03ce';
+import { AUDIENCE_RELAY_URL } from './relay-config.js?v=e36f03ce';
+import { isNewerCaptionRevision } from './caption-state.js?v=e36f03ce';
 
 const form = document.querySelector('#messageForm');
 const nameInput = document.querySelector('#name');
