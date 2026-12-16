@@ -1,7 +1,0 @@
-{
-  "number": 773,
-  "commit": "3bc72230e61d8fcfc5a642479226f86181b5e069",
-  "title": "CI and Deploy run one shared test suite",
-  "branch": "claude/one-test-suite",
-  "updated": "2026-12-16 13:08 UTC"
-}
