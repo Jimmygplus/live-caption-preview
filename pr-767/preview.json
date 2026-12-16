@@ -1,7 +1,0 @@
-{
-  "number": 767,
-  "commit": "4101d00ecd264964aeb3caa2ff408f2ea4a96df4",
-  "title": "e2e: keep the relay log and note every stall (WebKit relay timeouts)",
-  "branch": "claude/e2e-relay-stalls",
-  "updated": "2026-12-16 13:05 UTC"
-}
