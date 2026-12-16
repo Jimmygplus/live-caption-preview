@@ -1,0 +1,7 @@
+{
+  "number": 771,
+  "commit": "4ec293c618e86751d9747fc30f2b9c1dcbbd06d9",
+  "title": "Deploy: full-history checkout in the test job (fixes the failed Deploy of #766)",
+  "branch": "claude/deploy-full-history",
+  "updated": "2026-12-16 09:58 UTC"
+}
