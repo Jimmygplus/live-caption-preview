@@ -1,7 +1,0 @@
-{
-  "number": 748,
-  "commit": "c367e6260431c9e2a76098ad28652960d45cc487",
-  "title": "Signed-in refresh: no flash of the signed-out look",
-  "branch": "web-interaction/refresh-steady",
-  "updated": "2026-12-15 14:36 UTC"
-}
