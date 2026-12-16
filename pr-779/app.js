@@ -8,38 +8,38 @@
 //               unless the server has a Claude key, in which case finalized lines
 //               are translated through /api/translate.
 
-import { qrDataUrl } from './qr.js?v=9c57bd13';
+import { qrDataUrl } from './qr.js?v=e9fcd25c';
 import {
   AUDIO_SIGNAL_MIN_RMS,
   classifyAudioSignal,
   defaultAudioSourceLabel,
   isDefaultAudioSource,
   resolveAudioSourcePreference,
-} from './audio-source.js?v=9c57bd13';
+} from './audio-source.js?v=e9fcd25c';
 import {
   AUDIO_CHECK_AMBIENT_MS,
   AUDIO_CHECK_SPEECH_MS,
   analyzeAudioCheck,
   formatDbfs,
-} from './audio-check.js?v=9c57bd13';
-import { linkedFontSizes } from './font-size.js?v=9c57bd13';
+} from './audio-check.js?v=e9fcd25c';
+import { linkedFontSizes } from './font-size.js?v=e9fcd25c';
 import {
   CAPTION_STATES,
   applyCaptionPatch,
   createFinalCaption,
   draftView,
-} from './caption-state.js?v=9c57bd13';
+} from './caption-state.js?v=e9fcd25c';
 import {
   decryptAudiencePayload,
   detectTypedLanguage,
   encryptAudiencePayload,
   hashAudienceToken,
   randomAudienceSecret,
-} from './audience-crypto.js?v=9c57bd13';
-import { AUDIENCE_RELAY_URL } from './relay-config.js?v=9c57bd13';
-import { createJoinKeyPair, unwrapJoinSecret, wrapJoinSecret } from './join-crypto.js?v=9c57bd13';
-import { TRIAL_BROKER_URL } from './trial-config.js?v=9c57bd13';
-import { formatTrialCode, redeemTrialCode, startFreeTrial, validTrialCode } from './trial-code.js?v=9c57bd13';
+} from './audience-crypto.js?v=e9fcd25c';
+import { AUDIENCE_RELAY_URL } from './relay-config.js?v=e9fcd25c';
+import { createJoinKeyPair, unwrapJoinSecret, wrapJoinSecret } from './join-crypto.js?v=e9fcd25c';
+import { TRIAL_BROKER_URL } from './trial-config.js?v=e9fcd25c';
+import { formatTrialCode, redeemTrialCode, startFreeTrial, validTrialCode } from './trial-code.js?v=e9fcd25c';
 
 const SONIOX_WS = 'wss://stt-rt.soniox.com/transcribe-websocket';
 const SONIOX_MODEL = 'stt-rt-v6';
@@ -1900,7 +1900,7 @@ function saveTermsFromForm() {
 // several industries can be stacked (e.g. 研发 + 金融).
 async function loadGlossaryPacks() {
   try {
-    const res = await fetch('./glossaries.json?v=9c57bd13');
+    const res = await fetch('./glossaries.json?v=e9fcd25c');
     const data = await res.json();
     app.packs = data.packs || [];
   } catch {
@@ -2689,7 +2689,7 @@ async function startAudio() {
   io.ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
   if (io.ctx.state === 'suspended') await io.ctx.resume();
 
-  await io.ctx.audioWorklet.addModule('./pcm-worklet.js?v=9c57bd13');
+  await io.ctx.audioWorklet.addModule('./pcm-worklet.js?v=e9fcd25c');
 
   const source = io.ctx.createMediaStreamSource(io.mediaStream);
   io.node = new AudioWorkletNode(io.ctx, 'pcm-processor', {
@@ -2895,7 +2895,7 @@ async function startAudioCheck() {
     const checkContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
     audioCheck.ctx = checkContext;
     if (checkContext.state === 'suspended') await checkContext.resume();
-    await checkContext.audioWorklet.addModule('./pcm-worklet.js?v=9c57bd13');
+    await checkContext.audioWorklet.addModule('./pcm-worklet.js?v=e9fcd25c');
     if (!audioCheck.running || audioCheck.attempt !== attempt) {
       capturedStream.getTracks().forEach((captureTrack) => captureTrack.stop());
       void checkContext.close();
