@@ -1,7 +1,0 @@
-{
-  "number": 759,
-  "commit": "a8414a6f408f7d950be059ab93e55763937e339c",
-  "title": "Send the recognition key with the connection (before the 2027-01-15 cut-off)",
-  "branch": "claude/provider-auth-protocols",
-  "updated": "2026-12-16 08:06 UTC"
-}
