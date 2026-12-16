@@ -1,0 +1,7 @@
+{
+  "number": 766,
+  "commit": "eaeb32f0de08d682ffe36dcecb1f1eb0161412a0",
+  "title": "v1/: send the recognition key with the connection when packaging the snapshot",
+  "branch": "claude/v1-key-with-connection",
+  "updated": "2026-12-16 08:25 UTC"
+}
