@@ -1,0 +1,7 @@
+{
+  "number": 817,
+  "commit": "5c315b73ab83b203bf3273c0002b1de75d08d8a9",
+  "title": "Suspend public claims by name; check spare rollbacks daily (#788 round 5)",
+  "branch": "claude/ops-suspend",
+  "updated": "2026-12-19 13:04 UTC"
+}
