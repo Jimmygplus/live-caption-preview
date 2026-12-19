@@ -1,7 +1,0 @@
-{
-  "number": 806,
-  "commit": "9c9f66ac413393e43a4e60f2e5f16bf1dd3f2c8a",
-  "title": "Ops round 2.5: old-PR decisions in the list; watchdog fails a spare rollback that conflicts with main",
-  "branch": "claude/ops-old-prs",
-  "updated": "2026-12-19 11:09 UTC"
-}
