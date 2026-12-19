@@ -1,7 +1,0 @@
-{
-  "number": 801,
-  "commit": "a53dba71ea23504d9617b7111dcd6d9d0ec650ec",
-  "title": "Ops round 2.2: watchdog wakes the inbox only when a check newly fails",
-  "branch": "claude/ops-wake-on-new",
-  "updated": "2026-12-19 11:05 UTC"
-}
