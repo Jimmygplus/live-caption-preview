@@ -1,7 +1,0 @@
-{
-  "number": 807,
-  "commit": "4ac3c38c1f8600260b46085c3327ac1b7bb9e5c6",
-  "title": "Ops fix: watchdog finds its Issue by label with real paging (must merge before tonight's run)",
-  "branch": "claude/ops-issue-lookup",
-  "updated": "2026-12-19 10:45 UTC"
-}
