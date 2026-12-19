@@ -1,0 +1,7 @@
+{
+  "number": 793,
+  "commit": "f16804173d038f3fa9bbf355d83a8d597c48dfaa",
+  "title": "Ops: rules table with what enforces each rule, and a test that keeps it honest (#788 C)",
+  "branch": "claude/ops-rules-table",
+  "updated": "2026-12-19 06:34 UTC"
+}
