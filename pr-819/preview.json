@@ -1,7 +1,0 @@
-{
-  "number": 819,
-  "commit": "27d051f78bc0734b9b1d0dee4f39b899ecf44709",
-  "title": "C1: slots in suspended.tsv, pair checks for spare rollbacks, restored-row check (#788 round 5)",
-  "branch": "claude/ops-c1",
-  "updated": "2026-12-19 16:57 UTC"
-}
