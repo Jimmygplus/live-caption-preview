@@ -1,0 +1,7 @@
+{
+  "number": 821,
+  "commit": "b7c45b478b74b711a5bdd3b6fe44e97aca96d99e",
+  "title": "Spare-rollback step: own time limit and fewer test runs; #727's cost in the runbook (#788 round 5)",
+  "branch": "claude/ops-spare-budget",
+  "updated": "2026-12-19 18:13 UTC"
+}
