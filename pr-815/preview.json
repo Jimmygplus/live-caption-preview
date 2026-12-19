@@ -1,7 +1,0 @@
-{
-  "number": 815,
-  "commit": "3828da395d8355726601c37225d102c5b121732a",
-  "title": "Ops round 5: wake on each new problem, not on check ids; group names match without \u7ec4",
-  "branch": "claude/ops-issue-keys",
-  "updated": "2026-12-19 12:23 UTC"
-}
