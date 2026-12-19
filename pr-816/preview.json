@@ -1,7 +1,0 @@
-{
-  "number": 816,
-  "commit": "a25bdd7e5406174ac72bb05d739ee2e9b5fe19cd",
-  "title": "Ops: public-claims self-test uses fixed healthy sources (an incident rollback must not break it)",
-  "branch": "claude/ops-claims-selftest",
-  "updated": "2026-12-19 12:29 UTC"
-}
