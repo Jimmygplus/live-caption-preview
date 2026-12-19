@@ -1,0 +1,7 @@
+{
+  "number": 826,
+  "commit": "6c0400f0e6de4e1367532d660f3e0c2f788ae602",
+  "title": "Start the watchdog, its watcher and the X poster on time from the feedback Worker (GitHub schedule as fallback)",
+  "branch": "claude/ops-ontime",
+  "updated": "2026-12-19 21:16 UTC"
+}
