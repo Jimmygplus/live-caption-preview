@@ -1,7 +1,0 @@
-{
-  "number": 789,
-  "commit": "87c633adee03c9c64f3e40915402d128c202eddd",
-  "title": "Ops: guarded-merge scripts in the repo, stale-branch and published-date guards (#788 A)",
-  "branch": "claude/ops-merge-guard",
-  "updated": "2026-12-19 06:21 UTC"
-}
