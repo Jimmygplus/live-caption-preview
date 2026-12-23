@@ -1,0 +1,7 @@
+{
+  "number": 831,
+  "commit": "1cfbb4cb7adeb060ab0d5686f64de536c1ae6721",
+  "title": "Say when a test fails because the clone is shallow",
+  "branch": "claude/review-1220-shallow-clone",
+  "updated": "2026-12-23 07:39 UTC"
+}
