@@ -1,0 +1,7 @@
+{
+  "number": 832,
+  "commit": "35d8db52611ca85ad3ce634edbc2c09020e4b5e7",
+  "title": "Keep the phone time-limit notice in view in Chromium, and run the two specs there",
+  "branch": "claude/chromium-red-specs",
+  "updated": "2026-12-23 14:05 UTC"
+}
