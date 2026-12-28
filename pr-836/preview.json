@@ -1,7 +1,7 @@
 {
   "number": 836,
-  "commit": "0a878f62cec7ec1f4cffa5304361ecafcc48bc04",
+  "commit": "5edab293c5e166caa2291ddd7c071f5afbd48210",
   "title": "Rules: one main conversation, one thread per task; red lines into AGENTS.md",
   "branch": "claude/project-thread-l6tv3p",
-  "updated": "2026-12-28 06:51 UTC"
+  "updated": "2026-12-28 06:58 UTC"
 }
